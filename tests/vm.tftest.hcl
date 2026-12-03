@@ -1,5 +1,9 @@
 # Unit tests with a mocked bpg/proxmox provider: no Proxmox VE needed.
 # Run with `terraform test` or `tofu test`.
+#
+# Every run is a plan against an empty state, i.e. a fresh VM: after an
+# apply, the module's ignore_changes would keep the first run's disks, clone
+# and cloud-init in all later runs.
 
 mock_provider "proxmox" {
   # The VM checks the snippet IDs' format; random mock IDs fail that.
@@ -16,6 +20,8 @@ variables {
 }
 
 run "defaults" {
+  command = plan
+
   assert {
     condition     = length(proxmox_virtual_environment_file.user_data) == 1
     error_message = "A generated user-data snippet is expected by default."
@@ -67,6 +73,8 @@ run "defaults" {
 }
 
 run "clone_static_ip_and_data_disks" {
+  command = plan
+
   variables {
     vm_id = 1234
     clone = { vm_id = 9000 }
@@ -138,6 +146,8 @@ run "clone_static_ip_and_data_disks" {
 }
 
 run "generated_user_and_extra_config" {
+  command = plan
+
   variables {
     cloud_init = {
       username            = "ops"
@@ -173,6 +183,8 @@ run "generated_user_and_extra_config" {
 }
 
 run "default_user_keys_and_password" {
+  command = plan
+
   variables {
     cloud_init          = { ssh_authorized_keys = ["ssh-ed25519 AAAA test"] }
     cloud_init_password = "s3cret"
@@ -189,6 +201,8 @@ run "default_user_keys_and_password" {
 }
 
 run "custom_user_data_and_extra_snippets" {
+  command = plan
+
   variables {
     vm_id = 200
     cloud_init = {
@@ -221,6 +235,8 @@ run "custom_user_data_and_extra_snippets" {
 }
 
 run "native_user_account_without_snippets" {
+  command = plan
+
   variables {
     cloud_init = {
       use_snippets        = false
@@ -249,6 +265,8 @@ run "native_user_account_without_snippets" {
 }
 
 run "no_cloud_init" {
+  command = plan
+
   variables {
     cloud_init = { enabled = false }
   }
@@ -260,6 +278,8 @@ run "no_cloud_init" {
 }
 
 run "uefi" {
+  command = plan
+
   variables {
     bios      = "ovmf"
     machine   = "q35"

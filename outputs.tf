@@ -40,10 +40,7 @@ output "ipv6_addresses" {
 
 output "ipv4_address" {
   description = "First IPv4 address that is not loopback or link-local: the configured static address, else the one the guest agent reports. Null if none is known yet."
-  value = try(coalesce(
-    try(split("/", [for n in var.network_devices : n.ipv4_address if n.ipv4_address != null && n.ipv4_address != "dhcp"][0])[0], null),
-    try([for ip in flatten(proxmox_virtual_environment_vm.this.ipv4_addresses) : ip if !startswith(ip, "127.") && !startswith(ip, "169.254.")][0], null),
-  ), null)
+  value       = local.static_ipv4 != null ? local.static_ipv4 : try([for ip in flatten(proxmox_virtual_environment_vm.this.ipv4_addresses) : ip if !startswith(ip, "127.") && !startswith(ip, "169.254.")][0], null)
 }
 
 output "user_data" {
