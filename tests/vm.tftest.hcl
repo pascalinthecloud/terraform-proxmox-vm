@@ -1,7 +1,14 @@
 # Unit tests with a mocked bpg/proxmox provider: no Proxmox VE needed.
 # Run with `terraform test` or `tofu test`.
 
-mock_provider "proxmox" {}
+mock_provider "proxmox" {
+  # The VM checks the snippet IDs' format; random mock IDs fail that.
+  mock_resource "proxmox_virtual_environment_file" {
+    defaults = {
+      id = "local:snippets/mock.yaml"
+    }
+  }
+}
 
 variables {
   name      = "web01"
