@@ -180,7 +180,7 @@ resource "proxmox_virtual_environment_vm" "this" {
         for_each = local.ci.network_data == null ? var.network_devices : []
         content {
           dynamic "ipv4" {
-            for_each = ip_config.value.ipv4_address != null ? [1] : []
+            for_each = ip_config.value.ipv4_address != "none" ? [1] : []
             content {
               address = ip_config.value.ipv4_address
               gateway = ip_config.value.ipv4_gateway

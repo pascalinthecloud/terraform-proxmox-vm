@@ -90,7 +90,7 @@ run "clone_static_ip_and_data_disks" {
     ]
     network_devices = [
       { vlan_id = 20, ipv4_address = "192.0.2.10/24", ipv4_gateway = "192.0.2.1" },
-      { bridge = "vmbr1", ipv4_address = null, ipv6_address = "auto" },
+      { bridge = "vmbr1", ipv4_address = "none", ipv6_address = "auto" },
     ]
     cloud_init = {
       dns = { domain = "example.com", servers = ["192.0.2.53"] }

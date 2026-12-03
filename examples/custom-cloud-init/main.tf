@@ -31,7 +31,7 @@ module "vm" {
     {
       bridge       = "vmbr1"
       mtu          = 9000
-      ipv4_address = null
+      ipv4_address = "none"
       ipv6_address = "auto"
     },
   ]

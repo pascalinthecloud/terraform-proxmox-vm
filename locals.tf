@@ -58,7 +58,7 @@ locals {
   user_data = local.ci.user_data != null ? local.ci.user_data : "#cloud-config\n${yamlencode(local.generated_cloud_config)}"
 
   # First static IPv4 address, without prefix length (ipv4_address output).
-  static_ipv4 = try(split("/", [for n in var.network_devices : n.ipv4_address if n.ipv4_address != null && n.ipv4_address != "dhcp"][0])[0], null)
+  static_ipv4 = try(split("/", [for n in var.network_devices : n.ipv4_address if !contains(["dhcp", "none"], n.ipv4_address)][0])[0], null)
 
   ################################################################################
   # Disks

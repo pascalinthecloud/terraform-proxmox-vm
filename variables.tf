@@ -311,8 +311,8 @@ variable "network_devices" {
     Network interfaces, in order (net0, net1, ...). Each one also carries its
     cloud-init IP configuration:
 
-    - ipv4_address: "dhcp" (default), a CIDR such as "192.0.2.10/24", or null
-      to leave IPv4 unconfigured.
+    - ipv4_address: "dhcp" (default), a CIDR such as "192.0.2.10/24", or
+      "none" to leave IPv4 unconfigured.
     - ipv4_gateway: gateway for a static address.
     - ipv6_address: "dhcp", "auto" (SLAAC), a CIDR, or null (default).
     - ipv6_gateway: gateway for a static address.
@@ -343,17 +343,17 @@ variable "network_devices" {
   validation {
     condition = alltrue([
       for n in var.network_devices :
-      n.ipv4_address == null || n.ipv4_address == "dhcp" || can(cidrhost(n.ipv4_address, 0))
+      contains(["dhcp", "none"], n.ipv4_address) || can(cidrhost(n.ipv4_address, 0))
     ])
-    error_message = "network_devices[*].ipv4_address must be \"dhcp\", an IPv4 CIDR such as \"192.0.2.10/24\", or null."
+    error_message = "network_devices[*].ipv4_address must be \"dhcp\", an IPv4 CIDR such as \"192.0.2.10/24\", or \"none\"."
   }
 
   validation {
     condition = alltrue([
       for n in var.network_devices :
-      n.ipv4_gateway == null || (n.ipv4_address != null && n.ipv4_address != "dhcp")
+      n.ipv4_gateway == null || !contains(["dhcp", "none"], n.ipv4_address)
     ])
-    error_message = "network_devices[*].ipv4_gateway needs a static ipv4_address (not dhcp)."
+    error_message = "network_devices[*].ipv4_gateway needs a static ipv4_address (not dhcp or none)."
   }
 
   validation {
