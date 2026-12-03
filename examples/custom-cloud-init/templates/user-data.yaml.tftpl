@@ -1,0 +1,13 @@
+#cloud-config
+hostname: ${hostname}
+package_update: true
+package_upgrade: true
+package_reboot_if_required: true
+
+# Ubuntu server templates with LVM: grow the partition, PV, LV and filesystem
+# to the size of the cloned (and resized) disk.
+runcmd:
+  - [cloud-init-per, once, grow_part, growpart, /dev/vda, "3"]
+  - [cloud-init-per, once, grow_pv, pvresize, /dev/vda3]
+  - [cloud-init-per, once, grow_lv, lvextend, -l, +100%FREE, /dev/mapper/ubuntu--vg-ubuntu--lv]
+  - [cloud-init-per, once, grow_fs, resize2fs, /dev/mapper/ubuntu--vg-ubuntu--lv]
