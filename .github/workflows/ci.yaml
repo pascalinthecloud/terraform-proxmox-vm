@@ -11,7 +11,7 @@ permissions:
 
 env:
   TERRAFORM_VERSION: 1.17.3
-  TOFU_VERSION: 1.13.11
+  TOFU_VERSION: 1.13.12
   TFLINT_VERSION: 0.66.0
 
 jobs:
